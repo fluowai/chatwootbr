@@ -651,6 +651,14 @@ Rails.application.routes.draw do
   get 'webhooks/twitter', to: 'api/v1/webhooks#twitter_crc'
   post 'webhooks/twitter', to: 'api/v1/webhooks#twitter_events'
   post 'webhooks/line/:line_channel_id', to: 'webhooks/line#process_payload'
+  namespace :webhooks do
+    post 'payments/asaas', to: 'payments#asaas'
+    post 'payments/mercadopago', to: 'payments#mercadopago'
+    
+    post 'telegram/:account_id/:inbox_id' => 'telegram#process_payload'
+    post 'line/:account_id/:inbox_id' => 'line#process_payload'
+    post 'whatsapp/:account_id/:inbox_id' => 'whatsapp#process_payload'
+  end
   post 'webhooks/telegram/:bot_token', to: 'webhooks/telegram#process_payload'
   post 'webhooks/sms/:phone_number', to: 'webhooks/sms#process_payload'
   get 'webhooks/whatsapp/:phone_number', to: 'webhooks/whatsapp#verify'

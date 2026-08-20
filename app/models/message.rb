@@ -331,6 +331,9 @@ class Message < ApplicationRecord
     send_reply
     execute_message_template_hooks
     update_contact_activity
+    
+    # Custom Slash Command Interceptor for BR adaptations (e.g. /pix)
+    Messages::SlashCommandService.new(message: self).perform
   end
 
   def update_contact_activity

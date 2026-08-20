@@ -42,6 +42,12 @@ const channelList = computed(() => {
       icon: 'i-woot-whatsapp',
     },
     {
+      key: 'whatsapp_qrcode',
+      title: 'WhatsApp (QR Code / Baileys)',
+      description: 'Conecte usando provedores alternativos como Evolution API escaneando o QR Code, sem custos por mensagem.',
+      icon: 'i-woot-whatsapp',
+    },
+    {
       key: 'sms',
       title: t('INBOX_MGMT.ADD.AUTH.CHANNEL.SMS.TITLE'),
       description: t('INBOX_MGMT.ADD.AUTH.CHANNEL.SMS.DESCRIPTION'),

@@ -46,10 +46,28 @@ class AccountBuilder
   def create_account
     @account = Account.create!(
       name: account_name,
-      locale: I18n.locale,
+      locale: 'pt_BR', # Forcing pt_BR default for Brazilian market
       custom_attributes: { 'onboarding_step' => 'account_details' }
     )
     Current.account = @account
+
+    # Create native Brazilian custom attributes for the new account
+    @account.custom_attribute_definitions.create!([
+      {
+        attribute_display_name: 'CPF',
+        attribute_key: 'cpf',
+        attribute_description: 'Cadastro de Pessoa Física',
+        attribute_model: 'contact_attribute',
+        attribute_display_type: 'text'
+      },
+      {
+        attribute_display_name: 'CNPJ',
+        attribute_key: 'cnpj',
+        attribute_description: 'Cadastro Nacional da Pessoa Jurídica',
+        attribute_model: 'contact_attribute',
+        attribute_display_type: 'text'
+      }
+    ])
   end
 
   def create_and_link_user

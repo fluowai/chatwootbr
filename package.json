@@ -144,6 +144,7 @@
     "prosemirror-model": "^1.22.3",
     "size-limit": "^8.2.4",
     "tailwindcss": "^3.4.19",
+    "typescript": "^5.6.3",
     "vite": "6.4.2",
     "vite-plugin-ruby": "^5.2.1",
     "vitest": "3.0.5"
@@ -166,7 +167,7 @@
       "rollup": ">=4.59.0"
     }
   },
-  "lint-staged": {
+    "lint-staged": {
     "app/**/*.{js,vue}": [
       "eslint --fix",
       "git add"

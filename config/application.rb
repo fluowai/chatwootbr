@@ -38,6 +38,8 @@ module Chatwoot
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.0
     config.rails_i18n.enabled_modules = [:pluralization]
+    config.time_zone = 'America/Sao_Paulo'
+    config.i18n.default_locale = :pt_BR
 
     config.eager_load_paths << Rails.root.join('lib')
     config.eager_load_paths << Rails.root.join('enterprise/lib')

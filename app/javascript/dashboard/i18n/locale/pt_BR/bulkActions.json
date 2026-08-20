@@ -8,7 +8,7 @@
     "YES": "Sim",
     "CANCEL": "Cancelar",
     "SEARCH_INPUT_PLACEHOLDER": "Pesquisar",
-    "ASSIGN_AGENT_TOOLTIP": "Atribuir Agente",
+    "ASSIGN_AGENT_TOOLTIP": "Atribuir Atendente",
     "ASSIGN_TEAM_TOOLTIP": "Atribuir time",
     "ASSIGN_SUCCESFUL": "Conversas atribuídas com sucesso.",
     "ASSIGN_FAILED": "Falha ao atribuir conversas. Por favor, tente novamente.",
@@ -26,11 +26,11 @@
       "PARTIAL_SUCCESS": "Algumas conversas exigem atributos obrigatórios antes da resolução e foram ignoradas"
     },
     "LABELS": {
-      "ASSIGN_LABELS": "Atribuir rótulo",
+      "ASSIGN_LABELS": "Atribuir etiqueta",
       "REMOVE_LABELS": "Remover etiquetas",
       "ASSIGN_SELECTED_LABELS": "Atribuir etiquetas selecionadas",
       "REMOVE_SELECTED_LABELS": "Remover etiquetas selecionadas",
-      "ASSIGN_SUCCESFUL": "Rótulos atribuídos com sucesso.",
+      "ASSIGN_SUCCESFUL": "Etiquetas atribuídos com sucesso.",
       "ASSIGN_FAILED": "Falha ao atribuir etiquetas. Por favor, tente novamente.",
       "REMOVE_SUCCESFUL": "Etiquetas removidas com sucesso.",
       "REMOVE_FAILED": "Falha ao remover etiquetas. Por favor, tente novamente."

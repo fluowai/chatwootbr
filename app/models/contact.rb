@@ -55,6 +55,8 @@ class Contact < ApplicationRecord
             allow_blank: true, uniqueness: { scope: [:account_id] },
             format: { with: /\A\+[1-9]\d{1,14}\z/, message: I18n.t('errors.contacts.phone_number.invalid') }
 
+  validate :validate_cpf_and_cnpj
+
   belongs_to :account
   has_many :conversations, dependent: :destroy_async
   has_many :contact_inboxes, dependent: :destroy_async
@@ -196,6 +198,56 @@ class Contact < ApplicationRecord
   end
 
   private
+
+  def validate_cpf_and_cnpj
+    return unless custom_attributes.present?
+
+    cpf = custom_attributes['cpf'] || custom_attributes['CPF']
+    if cpf.present? && !valid_cpf?(cpf)
+      errors.add(:custom_attributes, 'CPF inválido')
+    end
+
+    cnpj = custom_attributes['cnpj'] || custom_attributes['CNPJ']
+    if cnpj.present? && !valid_cnpj?(cnpj)
+      errors.add(:custom_attributes, 'CNPJ inválido')
+    end
+  end
+
+  def valid_cpf?(cpf)
+    cpf = cpf.to_s.gsub(/\D/, '')
+    return false if cpf.length != 11 || cpf.chars.uniq.length == 1
+
+    sum1 = 0
+    (0..8).each { |i| sum1 += cpf[i].to_i * (10 - i) }
+    digit1 = 11 - (sum1 % 11)
+    digit1 = 0 if digit1 >= 10
+
+    sum2 = 0
+    (0..9).each { |i| sum2 += cpf[i].to_i * (11 - i) }
+    digit2 = 11 - (sum2 % 11)
+    digit2 = 0 if digit2 >= 10
+
+    cpf[9].to_i == digit1 && cpf[10].to_i == digit2
+  end
+
+  def valid_cnpj?(cnpj)
+    cnpj = cnpj.to_s.gsub(/\D/, '')
+    return false if cnpj.length != 14 || cnpj.chars.uniq.length == 1
+
+    weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+    sum1 = 0
+    (0..11).each { |i| sum1 += cnpj[i].to_i * weights1[i] }
+    digit1 = 11 - (sum1 % 11)
+    digit1 = 0 if digit1 >= 10
+
+    weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+    sum2 = 0
+    (0..12).each { |i| sum2 += cnpj[i].to_i * weights2[i] }
+    digit2 = 11 - (sum2 % 11)
+    digit2 = 0 if digit2 >= 10
+
+    cnpj[12].to_i == digit1 && cnpj[13].to_i == digit2
+  end
 
   def ip_lookup
     return unless account.feature_enabled?('ip_lookup')

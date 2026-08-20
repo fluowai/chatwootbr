@@ -585,9 +585,9 @@
     "LOAD_MORE": "Carregar mais"
   },
   "CONTACTS_BULK_ACTIONS": {
-    "ASSIGN_LABELS": "Atribuir rótulo",
+    "ASSIGN_LABELS": "Atribuir etiqueta",
     "REMOVE_LABELS": "Remover Etiquetas",
-    "ASSIGN_LABELS_SUCCESS": "Rótulos atribuídos com sucesso.",
+    "ASSIGN_LABELS_SUCCESS": "Etiquetas atribuídos com sucesso.",
     "ASSIGN_LABELS_FAILED": "Falha ao atribuir etiquetas",
     "REMOVE_LABELS_SUCCESS": "Etiquetas removidas com sucesso.",
     "REMOVE_LABELS_FAILED": "Falha ao remover etiquetas",
